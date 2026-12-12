@@ -9,7 +9,7 @@ cd noel
 python3 server.py
 ```
 
-Ouvrir **http://localhost:8000/?demo=1**. Le serveur écoute uniquement sur l’ordinateur local par défaut.
+Ouvrir **http://localhost:8000/** pour la caméra ; **http://localhost:8000/?demo=1** pour la démo sans caméra. Le serveur écoute uniquement sur l’ordinateur local par défaut.
 Pour un accès depuis un environnement de développement distant : `python3 server.py --host 0.0.0.0` et utiliser son transfert de port HTTPS. Ne pas exposer ce serveur de développement directement sur Internet.
 
 ## Fonctionnement actuel
@@ -18,7 +18,7 @@ Pour un accès depuis un environnement de développement distant : `python3 serv
 - Costumes Père / Mère Noël ; lunettes ; bonnet ; barbe ou cheveux.
 - Rendu 3D procédural three.js si le CDN est accessible.
 - Activation explicite de la caméra ; MediaPipe Face Landmarker ; GPU avec repli CPU.
-- Sourire et grimace lissés, hystérésis, sensibilité, neige, teinte verte et pluie.
+- Sourire et grimace lissés, hystérésis, sensibilité, neige, teinte verte et pluie. À la sensibilité par défaut (50), le seuil grincheux est 72,5 %, contre 40 % pour le sourire.
 - Export PNG en miroir, avec bande de crédits lisible.
 - Référentiel de sources et crédits SQLite : `data/credits.sqlite`, initialisé automatiquement par `server.py`.
 - API `GET /api/credits` et `GET /api/health`. Aucun endpoint ne reçoit d’image.
@@ -29,15 +29,18 @@ La police Alliance est utilisée seulement si elle est installée localement ; A
 
 ## Sources externes
 
-Les métadonnées sont dans `data/sources.json` et dans SQLite. Les modèles d’artistes ne sont **pas encore téléchargés ou intégrés** : les téléchargements sortants sont limités dans l’environnement de création. Le guide indique :
+Les métadonnées sont dans `data/sources.json` et SQLite. Les quatre GLB fournis par l’utilisateur sont présents dans `app/models/`. Leurs crédits proviennent des champs `asset.extras` des fichiers, archivés avec SHA-256 dans `sources/models-metadata.json`.
 
-| Élément | Source | Auteur | Licence | État |
-| --- | --- | --- | --- | --- |
-| Bonnet | [Free Xmas Hat](https://sketchfab.com/3d-models/free-xmas-hat-free-christmas-hat-4ae8ab450a2942acbb2395879e43df84) | Maru Studio | CC BY selon le guide, version à vérifier | Attente du fichier et vérification |
-| Lunettes | [LowPoly Glasses Pack](https://opengameart.org/content/lowpoly-glasses-pack), modèle glasses3 | iPoly3D | CC0, confirmé sur page source indexée | Attente du fichier et conversion |
-| Bonnet alternatif | [Santa Hat](https://opengameart.org/content/santa-hat) | Lucian Pavel | CC0, confirmé sur page source indexée | Référence facultative |
+| Modèle | Auteur | Licence | Fichier |
+| --- | --- | --- | --- |
+| Free Xmas Hat - Free Christmas Hat | Maru Studio | CC BY 4.0 | `hat.glb` |
+| Glasses | T-Art | CC BY 4.0 | `glasses.glb` |
+| Christmas Hat | Khodrin | CC BY 4.0 | `christmas_hat.glb` |
+| Pirate hat | Alessandro Zanetti | CC BY 4.0 | `pirate_hat.glb` |
 
-La photo crédite exclusivement les costumes procéduraux réellement affichés. Aucune licence n’est supposée vérifiée pour le modèle Maru Studio.
+Le panneau et les photos indiquent les crédits des modèles chargés et utilisés. Les photos comportent titre, auteur, licence et URL source. Adaptations : pose, échelle et masquage de parties du bonnet classique. Les lunettes T-Art sont différentes du pack CC0 du guide, qui reste une référence non utilisée. Conditions : https://creativecommons.org/licenses/by/4.0/.
+
+Choisir les chapeaux, lunettes et accessoires avec le panneau « Éléments 3D » sous l’aperçu. Les poses initiales des nouveaux chapeaux restent à ajuster sur caméra réelle. En cas d’échec de chargement, l’app conserve le bonnet procédural.
 
 ## Validation
 

@@ -1,0 +1,58 @@
+{
+  "hat.glb": {
+    "asset": {
+      "extras": {
+        "author": "Maru Studio (https://sketchfab.com/marustudio)",
+        "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+        "source": "https://sketchfab.com/3d-models/free-xmas-hat-free-christmas-hat-4ae8ab450a2942acbb2395879e43df84",
+        "title": "Free Xmas Hat - Free Christmas Hat"
+      },
+      "generator": "Sketchfab-12.68.0",
+      "version": "2.0"
+    },
+    "sha256": "136675e74064c8f4d14a4759f316cf8179c2fea02a85c87f1e60b91d93e8a3ca",
+    "size_bytes": 194956
+  },
+  "glasses.glb": {
+    "asset": {
+      "extras": {
+        "author": "T-Art (https://sketchfab.com/person-x)",
+        "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+        "source": "https://sketchfab.com/3d-models/glasses-5c78f100eea749c895d69fe2ed728197",
+        "title": "Glasses"
+      },
+      "generator": "Sketchfab-12.67.0",
+      "version": "2.0"
+    },
+    "sha256": "88f2ece4011891ab9b9b3cc1153a26904546979d62fe6357d093c48a155d8861",
+    "size_bytes": 2940292
+  },
+  "christmas_hat.glb": {
+    "asset": {
+      "extras": {
+        "author": "Khodrin (https://sketchfab.com/Khodrin)",
+        "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+        "source": "https://sketchfab.com/3d-models/christmas-hat-9df9e5041a48418ca9691045b4e59730",
+        "title": "Christmas Hat"
+      },
+      "generator": "Sketchfab-12.67.0",
+      "version": "2.0"
+    },
+    "sha256": "7fec6533947a82a9b311c7c0f035f57459837efdab81149f9502c6eeacf745a4",
+    "size_bytes": 5118232
+  },
+  "pirate_hat.glb": {
+    "asset": {
+      "extras": {
+        "author": "Alessandro Zanetti (https://sketchfab.com/Alessandro80)",
+        "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+        "source": "https://sketchfab.com/3d-models/pirate-hat-c3434143879e441c9bd62257ed92267f",
+        "title": "Pirate hat"
+      },
+      "generator": "Sketchfab-15.32.0",
+      "version": "2.0"
+    },
+    "sha256": "4f817ca0f45e45923a5b7a4d94d1821aa33860568aadb421ff9aa08eb56743b2",
+    "size_bytes": 10902916
+  }
+}

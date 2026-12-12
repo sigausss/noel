@@ -10,7 +10,7 @@ test('hysteresis prevents mode flicker and grumpy has precedence',()=>{
  assert.equal(nextMood('noel',.32,0,50),'noel');
  assert.equal(nextMood('noel',.29,0,50),'neutre');
  assert.equal(nextMood('noel',.9,.9,50),'grincheux');
- assert.equal(nextMood('grincheux',.9,.32,50),'grincheux');
+ assert.equal(nextMood('grincheux',.9,.58,50),'grincheux');
  assert.equal(nextMood('grincheux',.9,0,50),'noel');
 });
 test('smoothing is stable across frame rates',()=>{
@@ -18,3 +18,5 @@ test('smoothing is stable across frame rates',()=>{
  assert.ok(Math.abs(one-two)<1e-12);
 });
 test('missing scores default to neutral',()=>assert.deepEqual(scores({}),{smile:0,frown:0}));
+
+test('ordinary frown scores do not trigger grumpy at default sensitivity',()=>{ assert.equal(nextMood('neutre',0,.6,50),'neutre'); assert.equal(nextMood('neutre',0,.8,50),'grincheux'); });

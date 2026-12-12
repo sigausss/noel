@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const material = color=>new T.MeshStandardMaterial({color,roughness:.7});
 export function createScene(canvas){
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
@@ -29,14 +30,46 @@ export function createScene(canvas){
  const occluder=add(head,new T.SphereGeometry(1,32,24),new T.MeshBasicMaterial({colorWrite:false}),0,.05,-.28);
  occluder.scale.set(.46,.64,.4);occluder.renderOrder=-1;
  let width=1,height=1;
+ const loadedModelIds=new Set();
+ const external=new Map();
+ async function loadModel(id,url,config){
+  const gltf=await new GLTFLoader().loadAsync(url);
+  const model=gltf.scene;
+  if(config.hide)model.traverse(o=>{if(config.hide.includes(o.name.replaceAll('.','')))o.visible=false;});
+  // Calculate the bounds of visible meshes only, before adding normalization.
+  model.updateMatrixWorld(true);
+  const box=new T.Box3();
+  model.traverse(o=>{if(o.isMesh){let visible=true;for(let p=o;p;p=p.parent)if(!p.visible)visible=false;if(visible){o.geometry.computeBoundingBox();box.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld));}}});
+  if(box.isEmpty())throw Error('Modèle vide');
+  const size=box.getSize(new T.Vector3());
+  const pivot=new T.Vector3(...config.pivot).multiply(size).add(box.min);
+  model.position.sub(pivot);
+  const normalized=new T.Group();normalized.add(model);normalized.scale.setScalar(config.width/size.x);
+  const adjustment=new T.Group();adjustment.add(normalized);adjustment.position.set(...config.position);adjustment.rotation.set(...config.rotation.map(T.MathUtils.degToRad));
+  head.add(adjustment);external.set(id,adjustment);loadedModelIds.add(id);
+  return id;
+ }
  return {
+  loadedModelIds,
+  activeHat:'hat-maru',glassesChoice:'glb',showBeard:true,showHair:true,
+  async loadModels(){
+   const results=await Promise.allSettled([
+    loadModel('hat-maru','/models/hat.glb',{width:.9,pivot:[.5,0,.5],position:[0,.43,-.3],rotation:[-17,90,0],hide:['Circle002','Sphere002','Sphere003']}),
+    loadModel('glasses-tart','/models/glasses.glb',{width:.95,pivot:[.5,.5,1],position:[0,.13,.5],rotation:[0,0,0]}),
+    loadModel('hat-khodrin','/models/christmas_hat.glb',{width:1.05,pivot:[.5,0,.5],position:[0,.5,-.25],rotation:[0,0,0]}),
+    loadModel('hat-pirate','/models/pirate_hat.glb',{width:1.65,pivot:[.5,0,.5],position:[0,.45,-.25],rotation:[0,0,0]})
+   ]);
+   return results.map((r,i)=>({id:['hat-maru','glasses-tart','hat-khodrin','hat-pirate'][i],ok:r.status==='fulfilled',error:r.status==='rejected'?r.reason.message:undefined}));
+  },
   resize(w,h){width=w;height=h;renderer.setSize(w,h,false);camera.left=-w/2;camera.right=w/2;camera.top=h/2;camera.bottom=-h/2;camera.updateProjectionMatrix();},
   draw(face,costume,level,time){
    head.visible=!!face;cloud.visible=!!face&&level>.01;
    if(face){head.position.set(face.x-width/2,height/2-face.y,0);head.scale.setScalar(face.size);head.rotation.set(0,0,-face.roll);
     if(face.matrix){const mat=new T.Matrix4().fromArray(face.matrix);const q=new T.Quaternion();mat.decompose(new T.Vector3(),q,new T.Vector3());head.quaternion.copy(q);}
-    hat.rotation.z=level*.26;hat.scale.setScalar(1+level*.15);
-    beard.visible=costume==='pere'&&level<.55;hair.visible=costume==='mere'&&level<.55;glasses.visible=level<.55;
+    hat.visible=!loadedModelIds.has(this.activeHat);hat.rotation.z=level*.26;hat.scale.setScalar(1+level*.15);
+    for(const id of ['hat-maru','hat-khodrin','hat-pirate']){const externalHat=external.get(id);if(externalHat){externalHat.visible=id===this.activeHat;externalHat.rotation.z=level*.26;externalHat.scale.setScalar(1+level*.15);}}
+    beard.visible=this.showBeard&&costume==='pere'&&level<.55;hair.visible=this.showHair&&costume==='mere'&&level<.55;glasses.visible=this.glassesChoice!=='none'&&(this.glassesChoice==='code'||!loadedModelIds.has('glasses-tart'))&&level<.55;
+    const externalGlasses=external.get('glasses-tart');if(externalGlasses)externalGlasses.visible=this.glassesChoice==='glb'&&level<.55;
     cloud.position.set(face.x-width/2,height/2-Math.max(face.size*.23,face.y-face.size*1.35)+Math.sin(time*2)*4,-800);cloud.scale.setScalar(face.size*(.8+.2*level));
    }
    renderer.render(scene,camera);

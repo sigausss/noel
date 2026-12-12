@@ -5,8 +5,10 @@ export function coverPoint(p, width, height, vw, vh) {
 export const smooth=(value,target,dt,tau=.15)=>value+(target-value)*(1-Math.exp(-dt/tau));
 export function nextMood(previous,smile,frown,sensitivity){
  const threshold=.65-.5*sensitivity/100;
- if (frown >= threshold) return 'grincheux';
- if (previous==='grincheux' && frown >= threshold*.75) return previous;
+ // A grimace must be deliberate. At sensitivity 50: enter at 72.5%, leave below 54.4%.
+ const grimaceThreshold=.85-.25*sensitivity/100;
+ if (frown >= grimaceThreshold) return 'grincheux';
+ if (previous==='grincheux' && frown >= grimaceThreshold*.75) return previous;
  if (smile >= threshold) return 'noel';
  if (previous==='noel' && smile >= threshold*.75) return previous;
  return 'neutre';

@@ -34,7 +34,7 @@ class AppTests(unittest.TestCase):
             db.execute("UPDATE resources SET status='downloaded' WHERE id='glasses-ipoly'")
         server.init_db()
         rows=server.resources()
-        self.assertEqual(len(rows),6)
+        self.assertEqual(len(rows),len(json.loads((server.ROOT / "data/sources.json").read_text())))
         self.assertEqual(next(r for r in rows if r['id']=='glasses-ipoly')['status'],'downloaded')
 
     def test_api_serves_credits_from_database(self):
