@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#073e31"><title>Atelier Noël · HETIC</title>
+ <link rel="stylesheet" href="style.css">
+ <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+ <header><a class="wordmark" href="/">HETIC<span>atelier / décembre 2026</span></a><span class="privacy"><i></i> Votre caméra reste chez vous</span></header>
+ <main>
+ <section class="intro"><span class="eyebrow">UN PEU DE CODE. BEAUCOUP DE MAGIE.</span><h1>Un sourire.<br>Et c’est <em>Noël.</em></h1><p>Enfilez votre costume, souriez pour faire tomber la neige… ou montrez votre côté grincheux.</p><div class="intro-bottom">Une expérience à créer, à tester, à partager.<span>01 — L’ATELIER</span></div></section>
+ <section class="studio" aria-label="Photobooth de Noël">
+ <div id="stage"><video id="video" autoplay playsinline muted></video><canvas id="background"></canvas><canvas id="tint"></canvas><canvas id="three"></canvas><canvas id="effects"></canvas><span id="status" role="status">Démo sans caméra</span><span id="mood">À vous de jouer</span><div id="flash"></div><div id="message" hidden role="alert"><h2 id="error-title"></h2><p id="error-text"></p><button id="retry">Réessayer</button><a href="?demo=1">Essayer sans caméra</a></div></div>
+ <div class="toolbar"><div class="costumes" role="group" aria-label="Choisir un costume"><button data-costume="pere" aria-pressed="true" class="active">Père Noël</button><button data-costume="mere" aria-pressed="false">Mère Noël</button></div><button id="photo" class="photo" aria-label="Prendre une photo">◉ <span>Prendre la photo</span></button></div>
+ <div class="camera-row"><button id="camera">Activer ma caméra ↗</button><button id="demo">Démo automatique</button><span id="engine">Rendu 2D de secours</span></div>
+ </section>
+ <section class="settings"><details open><summary>Le sourire fait la météo <span>Réglages</span></summary><div class="settings-grid"><label>Sensibilité <output id="sensitivity-value">50 %</output><input id="sensitivity" type="range" min="0" max="100" value="50"></label><div><div class="meter-label">Sourire <span id="smile-value">0 %</span></div><meter id="smile" min="0" max="1" value="0"></meter><div class="meter-label">Grimace <span id="frown-value">0 %</span></div><meter id="frown" min="0" max="1" value="0"></meter></div><div class="demo-controls"><span>Pour essayer sans caméra</span><div><button data-expression="neutre">Neutre</button><button data-expression="noel">Sourire</button><button data-expression="grincheux">Grincheux</button></div><label class="check"><input type="checkbox" id="landmarks"> Afficher les repères</label></div></div></details><details><summary>Crédits & sources <span>La création se partage</span></summary><p>Les crédits de la photo concernent uniquement les éléments réellement affichés. Les références externes en attente restent séparées ci-dessous.</p><div id="credits"></div></details></section>
+ </main><footer><span>HETIC — Les idées prennent vie.</span><span>Caméra, détection et photo dans votre navigateur.</span></footer><script type="module" src="main.mjs"></script>
+</body></html>
